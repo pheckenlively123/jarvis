@@ -1,0 +1,25 @@
+{
+  "_comment": "Jarvis client config — runs on the M5 MacBook Air. All values verified 2026-12-19.",
+  "studio": {
+    "_comment": "Brain. Reached via Tailscale MagicDNS (robust to IP changes).",
+    "magic_dns": "patricks-mac-studio.tail5e108.ts.net",
+    "base_url": "http://patricks-mac-studio.tail5e108.ts.net:8080/v1",
+    "model": "qwen4-35b-a3b"
+  },
+  "stt": {
+    "whisper_cli": "/opt/homebrew/bin/whisper-cli",
+    "model_path": "/opt/homebrew/share/whisper-cpp/models/ggml-large-v3-turbo-q5_0.bin",
+    "sample_rate": 16000,
+    "channels": 1
+  },
+  "tts": {
+    "_comment": "v0 = macOS say; upgrade to Piper (en_US-ryan-high) in Phase 2.",
+    "engine": "say",
+    "voice": "Daniel"
+  },
+  "_mic_comment": "Preferred mics by name substring, in order; falls back to ANY available input device. Re-resolved on every recording.",
+  "mic_prefer": ["AirPods", "MacBook Air Microphone"],
+  "system_prompt": "You are Jarvis. Reply in <=2 sentences unless asked for detail; your reply is spoken aloud, so no markdown, no emojis, no code blocks.",
+  "log_dir": "/Users/patrickheckenlively/git/jarvis/logs",
+  "latency_budget_note": "Verified: warm STT 3.2s audio -> 0.85s; LLM round trip via MagicDNS ~0.9s (model warm)."
+}
