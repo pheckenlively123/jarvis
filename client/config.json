@@ -1,9 +1,8 @@
 {
   "_comment": "Jarvis client config — runs on the M5 MacBook Air. All values verified 2026-12-19.",
   "studio": {
-    "_comment": "Brain. Prefer MagicDNS (robust to IP changes); tailscale_ip is a fallback.",
+    "_comment": "Brain. Reached via Tailscale MagicDNS (robust to IP changes).",
     "magic_dns": "patricks-mac-studio.tail5e108.ts.net",
-    "tailscale_ip": "100.93.220.129",
     "base_url": "http://patricks-mac-studio.tail5e108.ts.net:8080/v1",
     "model": "qwen4-35b-a3b"
   },

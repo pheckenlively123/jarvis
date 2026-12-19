@@ -76,7 +76,7 @@ M5 MacBook Air (ears & mouth)            Mac Studio (brain)
 ### Phase 0 — Prep (~1 h)
 - [x] Air: `brew install whisper-cpp portaudio`; download `ggml-large-v3-turbo-q5_0.bin` from `huggingface.co/ggerganov/whisper.cpp`; verify with a test wav. *(Done 2026-12-19: model at `/opt/homebrew/share/whisper-cpp/models/ggml-large-v3-turbo-q5_0.bin`; verified — 3.2 s utterance transcribes in 0.85 s warm.)*
 - [x] ~~Make llama-swap reachable from Tailscale~~ — already done: it binds `*:8080` and pi sessions on the Air connect over Tailscale today. (It's also exposed to anything on the LAN — Tailscale ACLs / firewall are the guard, if that ever matters.)
-- [x] Capture the Studio's Tailscale MagicDNS name into the client config (MagicDNS is active on the tailnet). *(Done: `patricks-mac-studio.tail5e108.ts.net` → `~/jarvis/client/config.json`; LLM round trip verified at ~0.9 s warm.)*
+- [x] Capture the Studio's Tailscale MagicDNS name into the client config (MagicDNS is active on the tailnet). *(Done: `patricks-mac-studio.tail5e108.ts.net` → `client/config.json`; LLM round trip verified at ~0.9 s warm.)*
 - [ ] Keep the model warm so the first request doesn't pay a load penalty: raise llama-swap's idle timeout or ping `/v1/models` every few minutes (cron/launchd on the Studio).
 
 ### Phase 1 — v0: push-to-talk loop (~one evening, ~250 lines)
